@@ -1,0 +1,103 @@
+/* СГЕНЕРИРОВАНО tools/themes/gen_light.py — руками не править, ручные правки в themes.css */
+html[data-st="6"] { --line: rgba(22,22,28, .08); }
+html[data-st="6"] .top { background: linear-gradient(to bottom, rgba(255,255,255, .85), rgba(255,255,255, 0)); }
+html[data-st="6"] .top__share { background: rgba(255,255,255, .06); }
+html[data-st="6"] .tag { color: #16161c; }
+html[data-st="6"] .hero__pxline { color: #16161c; }
+html[data-st="6"] .hero__lead { color: #33333d; }
+html[data-st="6"] .stat { background: rgba(255,255,255, .7); }
+html[data-st="6"] .land__text { color: #33333d; }
+html[data-st="6"] .toolbar { background: rgba(255,255,255, .78); }
+html[data-st="6"] .chip { color: #33333d; }
+html[data-st="6"] .views { background: rgba(255,255,255, .05); }
+html[data-st="6"] .card::before { background: radial-gradient(rgba(255,255,255, .06) 1px, transparent 1px) 0 0 / 4px 4px; }
+html[data-st="6"] .card__num { color: #16161c; }
+html[data-st="6"] .who { color: #16161c; }
+html[data-st="6"] .card__about { color: #16161c; }
+html[data-st="6"] .card__share { border: 1px solid rgba(22,22,28, .2); color: #33333d; }
+html[data-st="6"] .rail a { background: rgba(255,255,255, .2); }
+html[data-st="6"] .modal::backdrop { background: rgba(255,255,255, .8); }
+html[data-st="6"] .v3 .hero__title, html[data-st="6"] .v3 .chapter__title, html[data-st="6"] .v3 .chapter__text, html[data-st="6"] .v3 .wavezone__title, html[data-st="6"] .v3 .outro__text, html[data-st="6"] .v3 .winners__title { text-shadow: none; }
+html[data-st="6"] .top__link { color: #33333d; }
+html[data-st="6"] .top__link:hover { color: #16161c; }
+html[data-st="6"] .top__icon { color: #33333d; }
+html[data-st="6"] .top__icon:hover { color: #16161c; }
+html[data-st="6"] .v3 .hero__lead { color: #16161c; }
+html[data-st="6"] .chapter__text { color: #16161c; }
+html[data-st="6"] .ind-index button { border-bottom: 1px solid rgba(22,22,28,.12); }
+html[data-st="6"] .wavezone__text { color: #16161c; text-shadow: none; }
+html[data-st="6"] .bar__arr { border: 1px solid rgba(22,22,28,.2); background: #ececf0; }
+html[data-st="6"] .bar__arr:hover { border-color: #16161c; }
+html[data-st="6"] .search:focus-within { color: #16161c; }
+html[data-st="6"] .search input { color: #16161c; }
+html[data-st="6"] .filters button { border: 1px solid rgba(22,22,28,.14); color: #33333d; }
+html[data-st="6"] .filters button:hover { border-color: #16161c; color: #16161c; }
+html[data-st="6"] .result button { color: #16161c; }
+html[data-st="6"] .drawer::backdrop { background: rgba(255,255,255, .62); }
+html[data-st="6"] .intro3__text { color: #16161c; }
+html[data-st="6"] .rcard__name { color: #16161c; }
+html[data-st="6"] .layout-label .tile__meta b, html[data-st="6"] .layout-groups .tile__meta b { color: color-mix(in srgb, var(--c) 70%, #16161c); }
+html[data-st="6"] .lay-switch { background: rgba(255,255,255,.9); border: 1px solid rgba(22,22,28,.14); }
+html[data-st="6"] .lay-switch a { color: #33333d; }
+html[data-st="6"] .lay-switch a span { color: #16161c; }
+html[data-st="6"] .story__role { color: #33333d; }
+html[data-st="6"] .story__lead { color: #16161c; }
+html[data-st="6"] .drawer[data-card="12"] .story__body > .story__lead { color: #33333d; }
+html[data-st="6"] .drawer[data-card="18"] .story__ind { color: #16161c; }
+html[data-st="6"] .top__back { color: #33333d; }
+html[data-st="6"] .top__back:hover { color: #16161c; }
+html[data-st="6"] .v3 .top[data-hv="3"] .top__row { background: rgba(255,255,255,.7); border: 1px solid rgba(22,22,28,.1); }
+html[data-st="6"] .v3 .top[data-hv="4"] .top__back, html[data-st="6"] .v3 .top[data-hv="4"] .top__icon, html[data-st="6"] .v3 .top[data-hv="4"] .logo { background: rgba(255,255,255,.65); border: 1px solid rgba(22,22,28,.1); }
+html[data-st="6"] .v3 .top[data-hv="6"] .top__sub { border-left: 1px solid rgba(22,22,28,.22); color: #16161c; }
+html[data-st="6"] .v3 .top[data-hv="9"] .top__back, html[data-st="6"] .v3 .top[data-hv="9"] .top__icon { color: #16161c; }
+html[data-st="6"] .v3 .top[data-hv="15"] .top__row { background: #ececf0; }
+html[data-st="6"] .v3 .top[data-hv="16"] .top__back, html[data-st="6"] .v3 .top[data-hv="16"] .top__icon { border: 1px solid rgba(22,22,28,.22); }
+html[data-st="6"] .v3 .top[data-hv="18"] .top__back:hover, html[data-st="6"] .v3 .top[data-hv="18"] .top__icon:hover { background: rgba(255,255,255,.06); }
+html[data-st="6"] .hv-switch { background: rgba(255,255,255,.9); border: 1px solid rgba(22,22,28,.12); color: #16161c; }
+html[data-st="6"] .hv-switch button { color: #16161c; }
+html[data-st="6"] .v3 .outro .reveal-words .w { color: rgba(22,22,28,.14); }
+html[data-st="6"] .v3 .outro .reveal-words .w.on { color: #16161c; }
+html[data-st="6"] .v3 .top[data-hv="7"] .top__sub { color: #16161c; }
+html[data-st="6"] .v3 .outro .reveal-words .w { color: rgba(22,22,28,.22); }
+html[data-st="6"] .v3 .outro .reveal-words .w.on { color: #16161c; }
+html[data-st="6"] body:not([data-bg="silk"]) .v3 .outro .reveal-words .w.on, html[data-st="6"] body.v3:not([data-bg="silk"]) .outro .reveal-words .w.on { text-shadow: none; }
+html[data-st="6"][data-hv="9"] .bar.is-stuck::before { border-bottom-color: rgba(22,22,28,.18); }
+html[data-st="6"][data-hv="9"] .bar.is-stuck .filters button { border-color: rgba(22,22,28,.35); color: #16161c; }
+html[data-st="6"][data-hv="9"] .bar.is-stuck .search { border-color: rgba(22,22,28,.3); color: #16161c; }
+html[data-st="6"][data-hv="18"] .bar.is-stuck .search { background: rgba(255,255,255,.04); }
+html[data-st="6"][data-hv="15"] .bar.is-stuck::before { background: #ececf0; }
+html[data-st="6"] .hv-switch button { background: #ececf0; }
+html[data-st="6"][data-hv="3"] .filters { background: rgba(255,255,255,.7); border: 1px solid rgba(22,22,28,.1); }
+html[data-st="6"][data-hv="3"] .search { background: rgba(255,255,255,.7); }
+html[data-st="6"][data-hv="4"] .filters button { background: rgba(255,255,255,.65); border-color: rgba(22,22,28,.1); }
+html[data-st="6"][data-hv="4"] .search { background: rgba(255,255,255,.65); }
+html[data-st="6"][data-hv="5"] .filters button { color: #5c5c68; }
+html[data-st="6"][data-hv="6"] .filters button { border-left: 1px solid rgba(22,22,28,.2); color: #33333d; }
+html[data-st="6"][data-hv="7"] .filters button { color: #5c5c68; }
+html[data-st="6"][data-hv="12"] .filters button { color: #5c5c68; }
+html[data-st="6"][data-hv="13"] .filters button { border-color: rgba(22,22,28,.1); }
+html[data-st="6"][data-hv="16"] .filters button { border: 1.5px solid rgba(22,22,28,.3); color: #16161c; }
+html[data-st="6"][data-hv="16"] .search { border-color: rgba(22,22,28,.3); }
+html[data-st="6"][data-hv="3"] .filters button { color: #33333d; }
+@media (max-width: 767px) { html[data-st="6"][data-hv="3"] .bar__chips { background: rgba(255,255,255,.72); border: 1px solid rgba(22,22,28,.1); } }
+html[data-st="6"] .v3 .foot__v { border: 1px solid rgba(22,22,28,.1); }
+html[data-st="6"] .v3 .foot__v a { color: #33333d; }
+html[data-st="6"] .v3 .foot__v a:hover { color: #16161c; }
+html[data-st="6"] body:not(.v4) .hero__title { text-shadow: none; }
+html[data-st="6"] body:not(.v4) .hero__lead { text-shadow: none; }
+html[data-st="6"] body:not(.v4) .outro .outro__text .w.on { text-shadow: none; }
+html[data-st="6"] .qa__a { color: #16161c; }
+html[data-st="6"] .qa__q { color: #5c5c68; }
+html[data-st="6"] .qa__a { color: #16161c; }
+html[data-st="6"] .drawer .story__role { color: #16161c; }
+html[data-st="6"] .drawer .story__lead { color: #33333d; }
+@media (max-width: 767px) { html[data-st="6"] .drawer::backdrop { background: var(--bg-deep, #ececf0); } }
+@media (min-width: 821px) { html[data-st="6"] .drawer[data-card="6"] .story__body { scrollbar-color: rgba(22,22,28,.16) transparent; } }
+html[data-st="6"] .v3 .intro__inner { color: #16161c; }
+html[data-st="6"] .v3 .intro strong { color: #16161c; }
+html[data-st="6"] .v3 .intro[data-iv] p { color: #16161c; }
+html[data-st="6"] .v3 .intro[data-iv="4"] p, html[data-st="6"] .v3 .intro[data-iv="4"] p:first-child { color: #16161c; }
+html[data-st="6"] .v3 .intro[data-iv="6"] p { color: #16161c; }
+html[data-st="6"] .v3 .intro[data-iv="6"] p { text-shadow: none; }
+html[data-st="6"] .v3 .intro[data-iv] .reveal-words .w { color: rgba(22,22,28,.18); }
+html[data-st="6"] .v3 .intro[data-iv] .reveal-words .w.on { color: #16161c; }

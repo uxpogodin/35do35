@@ -1,0 +1,254 @@
+/* Варианты цвета для заказчика (2026-12-18): «не чёрный фон и не фиолетовые звёзды».
+   Только цвета — вёрстка, фигуры и логика те же. Включаются ?st=N (0 — как сейчас),
+   переключатель внизу слева. Переменные: фон (--bg…), акцент подписей (--purple),
+   цвет звезды и теней (--purple-2), фон фото в карточке героя (--purple-deep), растр на звезде (--dots). */
+
+html[data-st]:not([data-st="0"]) .burst pattern circle { fill: var(--dots); opacity: .6; }
+html[data-st]:not([data-st="0"]) .tile:hover .tile__art { box-shadow: 0 24px 50px -20px var(--glow); }
+
+/* 1. Графит */
+html[data-st="1"], html[data-st="1"] body {
+  --bg: #232529; --bg-rgb: 35,37,41; --bg-deep: #1e2023; --bg-deep-rgb: 30,32,35; --bg-2: #2b2e33;
+  --panel: #2b2e33; --tile: #2b2e33; --line: rgba(255,255,255,.1);
+  --purple: #f2e600; --purple-2: #484c55; --purple-deep: #2f3238; --dots: #f2e600; --glow: rgba(242,230,0,.45);
+  --num-a: #d8d8dc; --num-b: rgba(242,230,0,.3); --num-s: rgba(242,230,0,.5);
+}
+
+/* 2. Синий */
+html[data-st="2"], html[data-st="2"] body {
+  --bg: #0e1a33; --bg-rgb: 14,26,51; --bg-deep: #0b1529; --bg-deep-rgb: 11,21,41; --bg-2: #13234a;
+  --panel: #13234a; --tile: #13234a; --line: rgba(160,190,255,.12);
+  --purple: #8fb4ff; --purple-2: #3a66f0; --purple-deep: #1a3270; --dots: #bcd2ff; --glow: rgba(58,102,240,.9);
+  --num-a: #8fb4ff; --num-b: rgba(58,102,240,.25); --num-s: rgba(143,180,255,.55);
+}
+
+/* 7. Таврида — палитра арт-кластера tavrida.art: глубокий синий, голубой акцент, персиковый и коралловый */
+html[data-st="7"], html[data-st="7"] body {
+  --bg: #1f243b; --bg-rgb: 31,36,59; --bg-deep: #1a1f33; --bg-deep-rgb: 26,31,51; --bg-2: #262c47;
+  --panel: #262c47; --tile: #262c47; --line: rgba(145,183,222,.16);
+  --purple: #91b7de; --purple-2: #91b7de; --purple-deep: #1d446c; --dots: #eff5fa; --glow: rgba(145,183,222,.6);
+  --yellow: #ffbc6d;
+  --num-a: #91b7de; --num-b: rgba(255,116,105,.3); --num-s: rgba(145,183,222,.55);
+}
+
+/* крупные цифры глав */
+html[data-st]:not([data-st="0"]) .chapter__num { -webkit-text-stroke-color: var(--num-s);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.95) 0%, var(--num-a) 45%, var(--num-b) 100%); }
+
+/* переключатель вариантов */
+.st-switch { left: 16px; right: auto; }
+@media (max-width: 767px) { .st-switch { left: 10px; right: auto; } }
+
+/* 6. Светлая · жёлтые звёзды (белый сайт). Автоматическая часть — theme-light.css (tools/themes/gen_light.py) */
+html[data-st="6"], html[data-st="6"] body {
+  color-scheme: light;
+  --bg: #f5f5f2; --bg-rgb: 245,245,242; --bg-deep: #ffffff; --bg-deep-rgb: 255,255,255; --bg-2: #ebebe6;
+  --panel: #e9e9e4; --tile: #e9e9e4; --line: rgba(22,22,28,.1); --text: #16161c; --muted: #5c5c68; --dim: #8a8a94;
+  --purple: #3a2bbf; --purple-2: #f2e600; --purple-deep: #ecebe4; --dots: #b3a800; --glow: rgba(22,22,28,.25);
+  --num-a: #3a3a44; --num-b: rgba(22,22,28,.12); --num-s: rgba(22,22,28,.35);
+}
+html[data-st="6"] .chapter__num { background-image: linear-gradient(180deg, #16161c 0%, var(--num-a) 45%, var(--num-b) 100%); }
+html[data-st="6"] .scene { opacity: .9; }
+html[data-st="6"] .logo img, html[data-st="6"] .top__logo img, html[data-st="6"] .foot__logo img { filter: invert(1) hue-rotate(180deg); }
+html[data-st="6"] .drawer__nav, html[data-st="6"] .drawer__share, html[data-st="6"] .card-switch { color: #16161c !important; background: rgba(255,255,255,.85) !important; border-color: rgba(22,22,28,.12) !important; }
+
+/* ---------- Фигура за героем (?sh=…): star — как сейчас, circle, arch, none.
+   Цвет берётся из палитры: --purple-2 (заливка) и --dots (растр). ---------- */
+html[data-sh]:not([data-sh="star"]) .burst > * { display: none; }
+html[data-sh]:not([data-sh="star"]) .burst { animation: none !important; transform: none !important; }
+html[data-sh]:not([data-sh="star"]) .tile:hover .burst { transform: scale(1.04) !important; }
+html[data-sh="circle"] .burst, html[data-sh="arch"] .burst {
+  background: radial-gradient(circle, color-mix(in srgb, var(--dots, #b49bff) 60%, transparent) .9px, transparent 1.3px) 0 0 / 6px 6px, var(--purple-2); }
+html[data-sh="circle"] .burst { border-radius: 50%; }
+html[data-sh="circle"] .story__art .burst { width: 86cqmin !important; top: 47% !important; }
+html[data-sh="arch"] .burst { border-radius: 999px 999px 0 0; }
+html[data-sh="arch"] .tile .burst { left: 15%; width: 70%; top: 10%; height: 90%; }
+html[data-sh="arch"] .story__art .burst { top: auto !important; bottom: 0 !important; translate: -50% 0 !important; width: 68cqmin !important; height: 90% !important; }
+html[data-sh="none"] .burst, html[data-sh="none"] .rays { display: none !important; }
+
+/* ---------- Панель «Оформление» ---------- */
+.cfg { position: fixed; left: 16px; bottom: 16px; z-index: 70; font-family: "Exo 2", system-ui, sans-serif; color: #fff; }
+.cfg__btn { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 99px;
+  background: rgba(18,18,24,.88); color: #fff; font: 700 14px/1 "Exo 2", system-ui, sans-serif; cursor: pointer; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.cfg__btn i { width: 18px; height: 18px; border-radius: 50%; background: conic-gradient(#f2e600 0 25%, #3a66f0 0 50%, #ff6a4d 0 75%, #8b6ce4 0); }
+.cfg__panel { position: absolute; left: 0; bottom: 54px; width: min(380px, calc(100vw - 20px)); padding: 14px; border-radius: 18px;
+  background: rgba(18,18,24,.94); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+.cfg__panel[hidden] { display: none; }
+.cfg h3 { margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #a9a9b4; }
+.cfg h3 + .cfg__row { margin-bottom: 16px; }
+.cfg__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.cfg__pal { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.cfg__sw { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 6px 6px 4px; border: 0; border-radius: 12px; background: none; color: #d6d6de; font-family: inherit; cursor: pointer; text-align: left; }
+.cfg__sw:hover { background: rgba(255,255,255,.06); }
+.cfg__sw em { font: 600 13px/1.2 "Exo 2", system-ui, sans-serif; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cfg__sw span { position: relative; flex: none; width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); overflow: hidden; }
+.cfg__sw span::after { content: ''; position: absolute; right: 4px; bottom: 4px; width: 11px; height: 11px; border-radius: 50%; background: var(--a); }
+.cfg__sw[aria-pressed="true"] { background: rgba(255,255,255,.1); color: #fff; }
+.cfg__sw[aria-pressed="true"] span { box-shadow: 0 0 0 2px #f2e600; }
+.cfg__sh { height: 36px; padding: 0 12px; border-radius: 99px; border: 1px solid rgba(255,255,255,.16); background: none; color: #e4e4ea; font: 700 13px/1 "Exo 2", system-ui, sans-serif; cursor: pointer; }
+.cfg__sh[aria-pressed="true"] { background: #f2e600; border-color: #f2e600; color: #111; }
+.cfg__note { margin: 10px 0 0; font-size: 12px; line-height: 1.35; color: #a9a9b4; }
+body:has(dialog[open]) .cfg { display: none; }
+@media (max-width: 767px) { .cfg { left: 10px; bottom: 10px; } }
+
+/* светлая: наведения — вместо жёлтого текста на белом тёмно-фиолетовый, кнопки тёмные */
+html[data-st="6"] .tile:hover .tile__name, html[data-st="6"] .grid.is-list .tile:hover .tile__name,
+html[data-st="6"] .grid.is-list .tile:hover::after, html[data-st="6"] .ind-index button:hover,
+html[data-st="6"] .ind-index button:hover span { color: #3a2bbf; }
+html[data-st="6"] .hero__cta:hover { background: #16161c; color: #f2e600; }
+html[data-st="6"] .rail a:hover { background: #16161c; }
+html[data-st="6"] .tile:hover .tile__art { box-shadow: 0 24px 50px -24px rgba(22,22,28,.35); }
+/* кнопки с заливкой акцентом при наведении: на жёлтом и коралловом — тёмный текст */
+html[data-st="6"] .btn:hover, html[data-st="7"] .btn:hover { color: #16161c; }
+/* светлая: вступление редакции (вариант iv=10) — тёмный текст */
+html[data-st="6"] body.v3 .intro[data-iv="10"] .iv-center p, html[data-st="6"] body.v3 .intro[data-iv="10"] .iv-center p:first-child { color: #16161c; }
+/* светлая: у шапки нет плашки вокруг логотипа (как в тёмной) */
+html[data-st="6"] body.v3 .top[data-hv="3"] .top__row { background: none; border: 0; }
+
+/* ---------- правки заказчика 18.12: карусель ответов со стрелками, читаемый текст карточки ---------- */
+.qa-nav { align-items: center; gap: 12px; }
+.qa-dots { display: flex; gap: 8px; }
+.qa-nav .qa-arr { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; background: none; color: #fff; cursor: pointer; transition: background .2s, opacity .2s; }
+.qa-nav .qa-arr svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.qa-nav .qa-arr:hover:not(:disabled) { background: var(--yellow); border-color: var(--yellow); color: #16161c; }
+.qa-nav .qa-arr:disabled { opacity: .3; cursor: default; }
+.story__qa { cursor: grab; }
+.story__qa.is-drag { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.story__qa.is-drag .qa { pointer-events: none; }
+.qa:not(.is-on) { opacity: .85; }
+html[data-st="6"] .qa-nav .qa-arr { border-color: rgba(22,22,28,.2); color: #16161c; }
+html[data-st="6"] .qa-nav button[data-qi] { background: rgba(22,22,28,.18); }
+html[data-st="6"] .qa-nav button[data-qi].is-on { background: #16161c; }
+/* текст о достижениях героя — крупнее и контрастнее */
+body .drawer .story__lead { font-size: clamp(15.5px, 2.1vh, 18px); line-height: 1.55; color: #ececf1; }
+html[data-st="6"] body .drawer .story__lead { color: #16161c; }
+
+/* навигация ответов — над карточками; стрелки заметные */
+.drawer .qa-nav { margin: clamp(6px, 1.2vh, 12px) 0 0; }
+.drawer .story__qa { margin-top: 10px; }
+.qa-nav .qa-arr { width: 44px; height: 44px; border: 0; background: var(--yellow); color: #16161c; }
+.qa-nav .qa-arr:hover:not(:disabled) { background: #fff; }
+.qa-nav .qa-arr:disabled { opacity: .25; }
+html[data-st="6"] .qa-nav .qa-arr { background: #16161c; color: #fff; }
+html[data-st="6"] .qa-nav .qa-arr:hover:not(:disabled) { background: #3a2bbf; color: #fff; }
+.drawer .story__body > .qa-nav { order: 1; } .drawer .story__body > .story__qa { order: 2; } /* навигация над карточками */
+.qa-nav .qa-dots { display: none; } /* только стрелки — просьба 18.12 */
+/* стрелки прилипают к верху колонки: длинный ответ читается, стрелки всегда на виду */
+@media (min-width: 768px) {
+  /* стрелки не занимают высоту: висят по бокам карточки ответа и едут посередине колонки при прокрутке */
+  .drawer .story__body > .qa-nav { position: sticky; top: 50%; z-index: 3; height: 0; margin: 0 -18px; padding: 0; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+  .drawer .story__body > .qa-nav .qa-arr { pointer-events: auto; translate: 0 34px; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  .drawer .story__body > .qa-nav .qa-arr:disabled { opacity: 0; pointer-events: none; }
+  .drawer .story__qa { margin-top: 0; }
+}
+/* каждая карточка ответа своей высоты; соседняя (выглядывает справа) не растягивает колонку */
+@media (min-width: 768px) { .drawer .story__body .story__qa { align-items: flex-start; } .drawer .qa:not(.is-on) { max-height: 420px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); } }
+
+/* ===== 18.12: ответы героя — столбиком на всех экранах, без карусели и стрелок (как на телефоне) ===== */
+.drawer .story__body .story__qa { display: flex; flex-direction: column; align-items: stretch; gap: 14px; overflow: visible; scroll-snap-type: none; padding: 4px 5px 12px 0; margin-right: 0; cursor: auto; }
+.drawer .story__body .qa, .drawer .story__body .qa:not(.is-on) { flex: none; width: auto; max-height: none; overflow: visible; opacity: 1; cursor: default; -webkit-mask-image: none; mask-image: none; }
+.drawer .story__body .qa-nav { display: none !important; }
+/* отступы в ответах: больше воздуха, тень карточки не обрезается */
+.drawer .story__body .story__qa { gap: 22px; padding: 8px 10px 24px 0; margin-top: 0; }
+.drawer .story__body .qa { padding: 22px 26px 24px; gap: 0; }
+.drawer .story__body .qa__q { margin: 0 0 12px; font-size: clamp(13.5px, 1.6vh, 15px); line-height: 1.35; }
+.drawer .story__body .qa__a { font-size: clamp(15.5px, 1.9vh, 17px); line-height: 1.6; }
+.drawer .story__body .qa__a + .qa__a { margin-top: .75em; }
+@media (max-width: 767px) { .drawer .story__body .qa { padding: 18px 18px 20px; } .drawer .story__body .story__qa { gap: 16px; } }
+
+/* ===== 18.12: единая логика кнопок — при наведении кнопка остаётся своего цвета, чуть темнеет и приподнимается ===== */
+body:not(.v4) .hero__cta { padding-top: 3px; } /* у Exo 2 строчные сидят высоко — опускаем текст к оптическому центру */
+
+/* ховер и нажатие: кнопка приподнимается на жёсткую тень (как у карточек ответов), при нажатии вжимается */
+body:not(.v4) .hero__cta, body .btn { --press: #16161c; transition: transform .16s cubic-bezier(.2,.7,.2,1), box-shadow .16s cubic-bezier(.2,.7,.2,1), background .2s; }
+html:not([data-st="6"]) body:not(.v4) .hero__cta, html:not([data-st="6"]) body .btn { --press: rgba(0,0,0,.55); }
+body:not(.v4) .hero__cta:hover, html[data-st] body:not(.v4) .hero__cta:hover { background: var(--yellow); color: #121212; transform: translate(-3px, -3px); box-shadow: 4px 4px 0 var(--press); }
+body .btn:hover, html[data-st] body .btn:hover { background: var(--purple); color: #fff; transform: translate(-3px, -3px); box-shadow: 4px 4px 0 var(--press); }
+body:not(.v4) .hero__cta:active, html[data-st] body:not(.v4) .hero__cta:active, body .btn:active, html[data-st] body .btn:active { transform: translate(1px, 1px); box-shadow: 0 0 0 var(--press); transition-duration: .06s; }
+/* между телефоном и десктопом кнопка не растягивается на всю ширину */
+@media (max-width: 767px) { body:not(.v4) .hero__cta { width: 100%; max-width: 420px; align-self: flex-start; } }
+/* нижняя кнопка — та же форма, что у «Смотреть героев» */
+body:not(.v4) .btn { display: inline-flex; align-items: center; justify-content: center; height: 62px; padding: 3px 38px 0; border-radius: 26px; corner-shape: squircle; font: 700 18px/1 "Exo 2", sans-serif; }
+@media (max-width: 767px) { body:not(.v4) .btn { height: 58px; } }
+
+/* бабл «Ссылка скопирована» над кнопкой «Поделиться проектом» */
+body:not(.v4) .btn[data-share] { position: relative; overflow: visible; }
+.share-bubble { position: absolute; left: 50%; bottom: calc(100% + 14px); z-index: 5; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px 10px 12px;
+  border-radius: 16px; background: #16161c; color: #fff; font: 700 15px/1 "Exo 2", sans-serif; white-space: nowrap; pointer-events: none;
+  box-shadow: 4px 4px 0 var(--yellow); transform-origin: 50% 130%; animation: bubPop 2s cubic-bezier(.2,.9,.3,1.3) forwards; }
+.share-bubble::after { content: ''; position: absolute; left: 50%; top: 100%; width: 14px; height: 14px; background: #16161c; translate: -50% -55%; rotate: 45deg; border-radius: 0 0 4px 0; box-shadow: 4px 4px 0 var(--yellow); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.share-bubble svg { width: 22px; height: 22px; padding: 3px; border-radius: 50%; background: var(--yellow); fill: none; stroke: #16161c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 24; stroke-dashoffset: 24; animation: bubCheck .35s .18s ease-out forwards; }
+.share-bubble b { font-weight: 700; }
+.share-bubble i { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); opacity: 0;
+  animation: bubDot .7s .05s cubic-bezier(.15,.7,.3,1) forwards; }
+.share-bubble i:nth-child(odd) { background: var(--purple); width: 6px; height: 6px; border-radius: 2px; }
+.share-bubble.is-fail { box-shadow: 4px 4px 0 #ff6a4d; }
+@keyframes bubPop { 0% { opacity: 0; transform: translate(-50%, 10px) scale(.4) rotate(-8deg); } 14% { opacity: 1; transform: translate(-50%, -4px) scale(1.08) rotate(2deg); }
+  24% { transform: translate(-50%, 0) scale(1) rotate(-1deg); } 85% { opacity: 1; transform: translate(-50%, 0) scale(1) rotate(-1deg); } 100% { opacity: 0; transform: translate(-50%, -10px) scale(.96) rotate(-1deg); } }
+@keyframes bubCheck { to { stroke-dashoffset: 0; } }
+@keyframes bubDot { 0% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--a)) translateX(0) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateX(calc(var(--d) + 60px)) scale(.4); } }
+@media (prefers-reduced-motion: reduce) { .share-bubble { animation: bubFade 2s forwards; } .share-bubble i { display: none; } .share-bubble svg { animation: none; stroke-dashoffset: 0; }
+  @keyframes bubFade { 0%, 85% { opacity: 1; transform: translateX(-50%); } 100% { opacity: 0; transform: translateX(-50%); } } }
+
+/* бабл в карточке героя: под иконкой «Поделиться», хвостиком вверх; старую всплывашку не показываем */
+#dShare { position: relative; overflow: visible; }
+#dShare .drawer__toast { display: none !important; }
+.share-bubble.is-down { left: 0; bottom: auto; top: calc(100% + 14px); transform-origin: 18px -30%; font-size: 14px; animation-name: bubPopDown; }
+.share-bubble.is-down::after { top: auto; bottom: 100%; left: 18px; translate: -50% 55%; rotate: 225deg; }
+@keyframes bubPopDown { 0% { opacity: 0; transform: translateY(-10px) scale(.4) rotate(8deg); } 14% { opacity: 1; transform: translateY(4px) scale(1.08) rotate(-2deg); }
+  24% { transform: translateY(0) scale(1) rotate(1deg); } 85% { opacity: 1; transform: translateY(0) scale(1) rotate(1deg); } 100% { opacity: 0; transform: translateY(10px) scale(.96) rotate(1deg); } }
+@media (prefers-reduced-motion: reduce) { .share-bubble.is-down { animation: bubFadeDown 2s forwards; } @keyframes bubFadeDown { 0%, 85% { opacity: 1; } 100% { opacity: 0; } } }
+
+/* ===== футер: логотип и «Поделиться проектом» в одной строке, ниже копирайт и маркировка ===== */
+.v3 .outro .foot { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "logo . share" "copy copy copy" "ad ad ad"; align-items: center; gap: 14px 24px; padding: 28px 0 0; }
+.v3 .outro .foot .foot__logo { grid-area: logo; margin: 0; }
+.v3 .outro .foot .foot__share { grid-area: share; }
+.v3 .outro .foot > span:not(.foot__ad) { grid-area: copy; margin-top: 10px; }
+.v3 .outro .foot .foot__ad { grid-area: ad; }
+@media (max-width: 767px) {
+  .v3 .outro .foot { grid-template-columns: 1fr; grid-template-areas: "logo" "share" "copy" "ad"; }
+  .v3 .outro .foot .foot__share { width: 100%; max-width: 420px; }
+}
+
+/* ===== окно героя на планшете (768–1100): как на телефоне — фото сверху, текст под ним, листается всё окно ===== */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .drawer[data-card="6"] { --h: 92vh; width: min(760px, calc(100vw - 48px)); height: var(--h); }
+  .drawer[data-card="6"] .drawer__scroll { overflow-y: auto; overscroll-behavior: contain; }
+  .drawer[data-card="6"] #drawerBody { height: auto; }
+  .drawer[data-card="6"] .story, .drawer[data-card="6"][data-lay] .story { height: auto; grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: min(62vh, 560px) auto !important; }
+  .drawer[data-card="6"] .story__art { height: 100%; }
+  .drawer[data-card="6"] .story__body { overflow: visible; padding: 28px 36px 36px; }
+  .drawer[data-card="6"] .story__body::after { display: none; }
+  .drawer[data-card="6"] .story__qa { margin-right: 0; padding-right: 10px; }
+}
+@media (min-width: 768px) and (max-width: 1100px) { .drawer[data-card="6"] .drawer__bar { background: rgba(var(--bg-deep-rgb), .82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); } }
+/* планшет: фото героя — целый квадрат по центру, ниже панели кнопок, ничего не обрезается */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .drawer[data-card="6"] .story, .drawer[data-card="6"][data-lay] .story { grid-template-rows: min(66vh, 600px) auto !important; }
+  .drawer[data-card="6"] .story__art { container-type: size; }
+  .drawer[data-card="6"] .story__art .pic { inset: 64px auto 0 50%; width: auto; height: calc(100% - 64px); aspect-ratio: 1; translate: -50% 0; }
+}
+/* мобайл: ответы шире и плотнее, поля слева и справа одинаковые (20px до края, тень карточки упирается в то же поле) */
+@media (max-width: 767px) {
+  .drawer .story__body .story__qa { padding: 4px 4px 20px 0; gap: 14px; }
+  .drawer .story__body .qa { padding: 16px 16px 18px; box-shadow: 4px 4px 0 var(--c, #7b5cff); }
+  .drawer .story__body .qa__q { margin: 0 0 8px; }
+  .drawer .story__body .qa__a { font-size: 15px; line-height: 1.55; }
+  .drawer .story__body .qa__a + .qa__a { margin-top: .6em; }
+}
+@media (max-width: 767px) { .drawer .story__body .qa { margin-right: 0; } }
+#drawer:focus, dialog.drawer:focus { outline: none; }
+/* хвостик бабла: треугольник вплотную к плашке + своя жёлтая тень с тем же сдвигом 4/4, что у плашки */
+.share-bubble::after, .share-bubble::before { content: ""; position: absolute; left: 50%; top: calc(100% - 1px); width: 0; height: 0; background: none; box-shadow: none; clip-path: none; border-radius: 0; rotate: none; translate: -50% 0; border: 9px solid transparent; border-bottom: 0; border-top: 10px solid #16161c; }
+.share-bubble::before { z-index: -1; left: calc(50% + 4px); top: calc(100% + 3px); border-top-color: var(--yellow); }
+.share-bubble.is-fail::before { border-top-color: #ff6a4d; }
+.share-bubble.is-down::after, .share-bubble.is-down::before { top: auto; bottom: calc(100% - 1px); left: 18px; translate: -50% 0; rotate: none; border-top: 0; border-bottom: 10px solid #16161c; }
+.share-bubble.is-down::before { left: 22px; border-bottom-color: var(--yellow); }
+.share-bubble.is-down.is-fail::before { border-bottom-color: #ff6a4d; }
+/* текстовые блоки: проявление пословно при скролле, без жирного */
+.reveal-words strong, .reveal-words b { font-weight: inherit; }
+/* бабл в карточке героя: хвостик вне скругления угла, остриём в центр кнопки; у хвостика вверх своей тени нет */
+.share-bubble.is-down { left: calc(50% - 36px); transform-origin: 36px -30%; }
+.share-bubble.is-down::after { left: 36px; top: auto; bottom: calc(100% - 1px); }
+.share-bubble.is-down::before { display: none; }
